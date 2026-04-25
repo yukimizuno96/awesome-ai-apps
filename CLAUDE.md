@@ -157,6 +157,14 @@ Each project README must include:
 - Usage instructions with example queries/commands
 - Technical details (frameworks used, models)
 
+### Pull Request Guidelines
+
+When creating PRs, use the template in `.github/PULL_REQUEST_TEMPLATE.md`:
+- Link to related issue (create one first if needed)
+- Select type of change (New Project, Bug Fix, Documentation, Refactor)
+- Provide clear summary of changes
+- Complete the README and Contributor checklists
+
 ## AWS Strands Course Structure
 
 Located in `course/aws_strands/`, this is an 8-lesson progressive course:
