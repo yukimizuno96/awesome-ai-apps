@@ -4,19 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-This is a comprehensive collection of practical LLM-powered application examples, tutorials, and recipes organized by complexity and use case. The repository contains 70+ example projects demonstrating various AI frameworks and patterns.
+This is a comprehensive collection of practical LLM-powered application examples, tutorials, and recipes organized by complexity and use case. The repository contains 80+ example projects demonstrating various AI frameworks and patterns.
 
 ## Project Categories
 
-Projects are organized into six main categories:
+Projects are organized into these main categories:
 
 1. **starter_ai_agents/** - Quick-start boilerplate examples for learning different AI frameworks (Agno, OpenAI SDK, LlamaIndex, CrewAI, PydanticAI, LangChain, AWS Strands, Camel AI, DSPy, Google ADK)
 2. **simple_ai_agents/** - Straightforward, single-purpose agents (finance tracking, web automation, newsletter generation, calendar scheduling, etc.)
-3. **mcp_ai_agents/** - Projects using Model Context Protocol for semantic RAG, database interactions, and external tool integrations
-4. **memory_agents/** - Agents with persistent memory capabilities using frameworks like GibsonAI Memori
-5. **rag_apps/** - Retrieval-Augmented Generation examples with vector databases and document processing
-6. **advance_ai_agents/** - Complex multi-agent workflows and production-ready applications (research agents, job finders, meeting assistants, etc.)
-7. **course/** - Structured learning materials, including the complete AWS Strands course (8 lessons)
+3. **voice_agents/** - Real-time voice assistants and streaming speech pipelines (Pipecat, LiveKit, healthcare contact centers)
+4. **mcp_ai_agents/** - Projects using Model Context Protocol for semantic RAG, database interactions, and external tool integrations
+5. **memory_agents/** - Agents with persistent memory capabilities using frameworks like GibsonAI Memori
+6. **rag_apps/** - Retrieval-Augmented Generation examples with vector databases and document processing
+7. **advance_ai_agents/** - Complex multi-agent workflows and production-ready applications (research agents, job finders, meeting assistants, etc.)
+8. **fine_tuning/** - Fine-tuning tutorials and examples for LLMs (customer support, legal tech, insurance claims)
+9. **course/** - Structured learning materials, including the complete AWS Strands course (8 lessons)
 
 ## Common Development Commands
 
@@ -125,6 +127,14 @@ Example: `mcp_ai_agents/github_mcp_agent/main.py`, `mcp_ai_agents/mcp_starter/ma
 - Graph-based workflows with state management
 - Examples: `starter_ai_agents/langchain_langgraph_starter/`
 
+**Pipecat Voice Agents**:
+- Pipeline pattern: Transport -> STT -> LLM (with tools) -> TTS -> output
+- Example: `voice_agents/healthcare_contact_center/main.py`
+
+**LiveKit Voice Agents**:
+- Real-time voice with WebRTC rooms and agent workers
+- Examples: `voice_agents/livekit_gemini_agents/`, `voice_agents/livekit_rsvp_agent/`
+
 ## Contributing Guidelines
 
 ### Adding New Projects
@@ -147,6 +157,14 @@ Each project README must include:
 - Usage instructions with example queries/commands
 - Technical details (frameworks used, models)
 
+### Pull Request Guidelines
+
+When creating PRs, use the template in `.github/PULL_REQUEST_TEMPLATE.md`:
+- Link to related issue (create one first if needed)
+- Select type of change (New Project, Bug Fix, Documentation, Refactor)
+- Provide clear summary of changes
+- Complete the README and Contributor checklists
+
 ## AWS Strands Course Structure
 
 Located in `course/aws_strands/`, this is an 8-lesson progressive course:
@@ -166,6 +184,17 @@ Located in `course/aws_strands/`, this is an 8-lesson progressive course:
 
 Each lesson builds on the previous, with complete working examples.
 
+## Fine-Tuning Projects
+
+Located in `fine_tuning/`, these are self-contained tutorials for LLM fine-tuning:
+
+- **open_source_llms_token_factory/** - LoRA fine-tuning on Nebius Token Factory
+- **customer_support_datalab/** - Teacher-student distillation with Data Lab curation
+- **customer_support_standalone_colab/** - Standalone Colab notebook workflow
+- **insurance_claims_finetuning/** - End-to-end with Gradio demo app
+- **legal-tech-fine-tuning-nebius-cloud/** - Self-hosted fine-tuning on Nebius Cloud VMs
+- **legal-tech-fine-tuning-token-factory/** - Managed fine-tuning via Token Factory API
+
 ## Key Technical Notes
 
 - **Python Version**: Requires Python 3.10 or higher (specified in most pyproject.toml files)
@@ -180,7 +209,9 @@ Each lesson builds on the previous, with complete working examples.
 
 - **Starter**: Agno, OpenAI SDK, LlamaIndex, CrewAI, PydanticAI, LangChain, AWS Strands, Camel AI, DSPy, Google ADK
 - **Simple**: Agno (most common), Mastra AI, browser-use
+- **Voice**: Pipecat, LiveKit Agents with Gemini/OpenAI, Sarvam STT/TTS, Deepgram, ElevenLabs
 - **MCP**: OpenAI SDK, AWS Strands, custom MCP servers
 - **Memory**: Agno with GibsonAI Memori, AWS Strands with Memori
 - **RAG**: LlamaIndex, LangChain, Agno, CrewAI with Qdrant/vector stores
 - **Advanced**: Agno workflows, CrewAI multi-agent, Google ADK, FastAPI services
+- **Fine-tuning**: Nebius Token Factory, LoRA/QLoRA with Unsloth, vLLM serving
